@@ -2,14 +2,27 @@
 // PUZZLEHUNT TOOLKIT — Sheet Setup (onOpen)
 // ============================================================
 // Runs once on first open to build all template tabs.
-// Subsequent opens are a no-op (guard check at top).
+// Subsequent opens are a no-op (guard check in setupToolkitTabs_).
 // ============================================================
 
 function onOpen() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var built = setupToolkitTabs_(ss);
 
+  // Optional hook: other projects (e.g. puzzle-hunt-tracker) can add tabs by
+  // defining setupExtraTabs_(ss) in another file of the same Apps Script project.
+  if (typeof setupExtraTabs_ === 'function') setupExtraTabs_(ss);
+
+  if (built) ss.toast('See the Tools page on the puzzlehunt wiki for the function reference.', 'Puzzlehunt Toolkit ready', 8);
+}
+
+/**
+ * Build all toolkit template tabs. No-op if they already exist.
+ * @return {boolean} true if tabs were created on this call
+ */
+function setupToolkitTabs_(ss) {
   // Guard: if tabs already exist, do nothing
-  if (ss.getSheetByName('Caesar Brute Force')) return;
+  if (ss.getSheetByName('Caesar Brute Force')) return false;
 
   _setupCaesarBruteForce_(ss);
   _setupVigenere_(ss);
@@ -20,12 +33,11 @@ function onOpen() {
 
   // Remove the default blank Sheet1 if it's still there
   var blank = ss.getSheetByName('Sheet1');
-  if (blank) ss.deleteSheet(blank);
+  if (blank && ss.getSheets().length > 1) ss.deleteSheet(blank);
 
   // Land on the scratch tab
   ss.setActiveSheet(ss.getSheetByName('Scratch'));
-
-  SpreadsheetApp.getUi().alert('Puzzlehunt Toolkit ready! See the Tools tab on the wiki for function reference.');
+  return true;
 }
 
 
@@ -231,7 +243,17 @@ function _setupScratch_(ss) {
     ['EVERY_NTH', '=EVERY_NTH("ABCDEFGHIJ", 3, 1)', ''],
     ['FIRST_LETTERS', '=FIRST_LETTERS("Hunt Every Note Tool")', ''],
     ['BRAILLE_DECODE', '=BRAILLE_DECODE("1-2-5 1-5")', ''],
-    ['POLYBIUS_DECODE', '=POLYBIUS_DECODE("23 15 12 12 34")', ''],
+    ['POLYBIUS_DECODE', '=POLYBIUS_DECODE("23 15 31 31 34")', ''],
+    ['AFFINE_DECODE', '=AFFINE_DECODE("RCLLA", 5, 8)', ''],
+    ['RAILFENCE_DECODE', '=RAILFENCE_DECODE("WECRERDSOEEAIVD", 3)', ''],
+    ['BACON_DECODE', '=BACON_DECODE("AABBA AABBB")', ''],
+    ['SEMAPHORE_DECODE', '=SEMAPHORE_DECODE("0-1 0-2 0-3")', ''],
+    ['MULTITAP_DECODE', '=MULTITAP_DECODE("44 33 555 555 666")', ''],
+    ['T9_PATTERN', '=T9_PATTERN("43556")', ''],
+    ['ELEMENT', '=ELEMENT("1 2 3")', ''],
+    ['FROM_ROMAN', '=FROM_ROMAN("MCMXCIV")', ''],
+    ['SORT_LETTERS', '=SORT_LETTERS("LISTEN")', ''],
+    ['ENUMERATION', '=ENUMERATION("ICE CREAM")', ''],
   ];
   sh.getRange(3, 1, examples.length, 3).setValues(examples);
 
