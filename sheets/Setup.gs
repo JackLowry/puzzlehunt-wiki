@@ -7,7 +7,10 @@
 
 function onOpen() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
-  var built = setupToolkitTabs_(ss);
+  // A project can opt out of the pre-built tabs (e.g. puzzle-hunt-tracker when it
+  // imports a team's own template) by defining `var SKIP_TOOLKIT_TABS_ = true;`.
+  var skip = typeof SKIP_TOOLKIT_TABS_ !== 'undefined' && SKIP_TOOLKIT_TABS_;
+  var built = skip ? false : setupToolkitTabs_(ss);
 
   // Optional hook: other projects (e.g. puzzle-hunt-tracker) can add tabs by
   // defining setupExtraTabs_(ss) in another file of the same Apps Script project.
