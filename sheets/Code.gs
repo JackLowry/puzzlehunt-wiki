@@ -194,6 +194,15 @@ function MORSE_DECODE(code) {
 // NATO PHONETIC ALPHABET
 // ================================================================
 
+var NATO_ENC_ = {
+  A:'Alpha', B:'Bravo', C:'Charlie', D:'Delta', E:'Echo',
+  F:'Foxtrot', G:'Golf', H:'Hotel', I:'India', J:'Juliet',
+  K:'Kilo', L:'Lima', M:'Mike', N:'November', O:'Oscar',
+  P:'Papa', Q:'Quebec', R:'Romeo', S:'Sierra', T:'Tango',
+  U:'Uniform', V:'Victor', W:'Whiskey', X:'X-Ray', Y:'Yankee',
+  Z:'Zulu'
+};
+
 var NATO_MAP_ = {
   ALPHA:'A',ALFA:'A',BRAVO:'B',CHARLIE:'C',DELTA:'D',ECHO:'E',
   FOXTROT:'F',GOLF:'G',HOTEL:'H',INDIA:'I',JULIET:'J',JULIETT:'J',
@@ -201,6 +210,19 @@ var NATO_MAP_ = {
   QUEBEC:'Q',ROMEO:'R',SIERRA:'S',TANGO:'T',UNIFORM:'U',VICTOR:'V',
   WHISKEY:'W',XRAY:'X','X-RAY':'X',YANKEE:'Y',ZULU:'Z'
 };
+
+/**
+ * Encode letters to NATO phonetic words ("HI" → "Hotel India").
+ * Non-letter characters are passed through unchanged.
+ * @param {string} text Input text
+ * @return {string} Space-separated NATO words
+ * @customfunction
+ */
+function NATO_ENCODE(text) {
+  return String(text).toUpperCase().split('').map(function(c) {
+    return NATO_ENC_[c] || c;
+  }).join(' ');
+}
 
 /**
  * Decode NATO phonetic words to letters ("HOTEL INDIA" → "HI").

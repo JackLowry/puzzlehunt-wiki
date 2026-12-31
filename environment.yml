@@ -1,0 +1,14 @@
+name: puzzlehunt-solve
+channels:
+  - defaults
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - ipykernel
+  - pip:
+    - jupyterlab>=4
+    - jupyter-collaboration>=2
+    - gspread>=6
+    - pandas
+    - google-auth-oauthlib
