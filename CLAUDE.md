@@ -34,8 +34,10 @@ docs/               # All site content (Markdown)
   meta-techniques/  # Extraction methods, common AHA moments
   tools.md          # Online tools + Google Sheets Toolkit reference
 sheets/             # Google Apps Script source (version-controlled here)
-  Code.gs           # 20 custom =FUNCTION() formulas for Sheets
+  Code.gs           # custom =FUNCTION() formulas for Sheets
   Setup.gs          # onOpen() — builds all template tabs on first open
+  Tests.gs          # RUN_TESTS(): asserts every documented example
+  run_tests.js      # run Tests.gs locally under Node: `node sheets/run_tests.js`
 mkdocs.yml          # Site config: theme, nav, plugins
 requirements.txt    # mkdocs + mkdocs-material
 ```
@@ -54,7 +56,9 @@ Each docs page follows this structure:
 `sheets/Code.gs` and `sheets/Setup.gs` are pasted into a Google Sheet via Extensions → Apps Script.
 
 - `Code.gs` — pure custom functions, no UI interaction
-- `Setup.gs` — `onOpen()` that builds template tabs on first open; guard check at top prevents re-running
+- `Setup.gs` — `onOpen()` calls `setupToolkitTabs_(ss)` (guarded, builds tabs once), then an optional `setupExtraTabs_(ss)` hook if another file in the project defines it (used by puzzle-hunt-tracker's per-puzzle template)
+- `Tests.gs` — add a row to `TOOLKIT_TESTS_` for every new function's documented example; run `node sheets/run_tests.js` before committing
+- puzzle-hunt-tracker vendors this repo as a git submodule — keep function names stable
 
 After editing either file, update the shareable template sheet and update the link in `docs/tools.md`.
 

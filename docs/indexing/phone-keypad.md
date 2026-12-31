@@ -29,3 +29,4 @@ When given one digit per letter, each digit maps to a key. You'll need to determ
 
 - [dcode.fr Phone Keypad](https://www.dcode.fr/phone-keypad-cipher)
 - [T9 Solver](https://www.t9abc.com/)
+- `=MULTITAP_DECODE("44 33 555 555 666")`, `=T9_ENCODE(text)` and `=T9_PATTERN(digits)` (feed into `=NUTRIMATIC_URL(...)`) in the [Sheets Toolkit](../tools.md#sheets-toolkit)
